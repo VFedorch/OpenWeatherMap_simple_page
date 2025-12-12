@@ -1,7 +1,8 @@
 import json
 import time
 import requests
-from location import *
+# FIXED: Replaced wildcard import with explicit import 'from location import get_location' to prevent namespace pollution
+from location import get_location
 
 def weather(form_or_button, users_ip):
 
@@ -30,16 +31,18 @@ def weather(form_or_button, users_ip):
 
         current_weather["Location"] = city
         current_weather["Description"] = response_current["weather"][0]["description"]
-        Visual_description = response_current["weather"][0]["icon"]
-        current_weather["Icon"] = "static/images/icons/" + Visual_description + ".png"
-        current_weather["Background"] = "/static/images/arts/" + Visual_description + "_art.jpg"
+        # FIXED: Renamed variable from 'Visual_description' to 'visual_description' to follow Python's snake_case naming convention (PEP 8)
+        visual_description = response_current["weather"][0]["icon"]
+        current_weather["Icon"] = "static/images/icons/" + visual_description + ".png"
+        current_weather["Background"] = "/static/images/arts/" + visual_description + "_art.jpg"
         current_weather["Temperature"] = str(round(response_current["temp"])) + "˚C"
         current_weather["Humidity"] = str(response_current["humidity"]) + "%"
         current_weather["Wind_speed"] = str(round(response_current["wind_speed"])) + " m/s"
         current_weather["Pressure"] = str(response_current["pressure"]) + " mb"
         current_weather["Feels_like"] = str(response_current["feels_like"]) + "˚C"
-        Visibility_km = int(response_current["visibility"]) / 1000
-        current_weather["Visibility"] = str(Visibility_km) + " km"
+        # FIXED: Renamed variable from 'Visibility_km' to 'visibility_km' to follow Python's snake_case naming convention (PEP 8)
+        visibility_km = int(response_current["visibility"]) / 1000
+        current_weather["Visibility"] = str(visibility_km) + " km"
         ix = round(response_current["wind_deg"] / (360. / len(dirs)))
         current_weather["Wind_direction"] = dirs[ix % len(dirs)]
 
@@ -56,8 +59,8 @@ def weather(form_or_button, users_ip):
             else:
                 forecast["Date"] = date
 
-            Visual_description = item["weather"][0]["icon"]
-            forecast["Icon"] = "static/images/icons/" + Visual_description + ".png"
+            visual_description = item["weather"][0]["icon"]
+            forecast["Icon"] = "static/images/icons/" + visual_description + ".png"
             forecast["Description"] = item["weather"][0]["description"]
             forecast["Temperature"] = str(round(item["temp"]["min"])) + ".." + str(round(item["temp"]["max"])) + "˚C"
             forecast["Humidity"] = str(item["humidity"]) + "%"
@@ -67,3 +70,4 @@ def weather(form_or_button, users_ip):
             seven_days_forecast.append(forecast)
     
     return current_weather, seven_days_forecast
+

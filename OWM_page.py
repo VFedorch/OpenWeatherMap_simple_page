@@ -1,4 +1,5 @@
-from weather import *
+# FIXED: Replaced wildcard import with explicit import 'from weather import weather' to avoid namespace pollution and improve code maintainability
+from weather import weather
 from flask import Flask, render_template, request
 import logging, logging.config
 
@@ -26,3 +27,4 @@ def weather_display():
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=8080, debug=True)
+
